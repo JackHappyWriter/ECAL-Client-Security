@@ -1,0 +1,6 @@
+{
+  "local": { "label": "Local widget", "host": "https://localhost:2090", "widgetId": "none", "apiKey": "none" },
+  "test": { "label": "Test environment", "host": "https://testing-sync.ecal.com", "widgetId": "none", "apiKey": "none" },
+  "stage": { "label": "Stage", "host": "https://staging-sync.ecal.com", "widgetId": "none", "apiKey": "none" },
+  "prod": { "label": "Production", "host": "https://sync.ecal.com", "widgetId": "none", "apiKey": "none" }
+}

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# the test button of an environment (widget id and API key): for local use only, never committed
+public/envs.local.json
+public/sites.local.json
+.DS_Store
