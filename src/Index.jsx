@@ -147,7 +147,7 @@ export default function Index({ env, config }) {
             <h1>{envConfig.label}: widget security tests</h1>
             <p className={`envbar env-${env}`}>Widget under test: <strong>{envConfig.host}</strong></p>
             {config.sameOrigin && <p className="note" role="alert">The client and the second site are on the same origin ({new URL(config.sites.client).origin}): the tests mean nothing like that. See the README.</p>}
-            {env === 'prod' && <p className="warn">Production widget. Read only: never press Next on the registration form, and use no real customer key. Only this tester's own pages are used.</p>}
+            {env === 'prod' && <p className="warn">Production widget, with a developer account made for testing (not a real customer). Never press Next on the registration form. Only this tester's own pages are used.</p>}
 
             <section className="box">
                 <h2>Reading the pages</h2>

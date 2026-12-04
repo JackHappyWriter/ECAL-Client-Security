@@ -10,7 +10,7 @@ export default function Chooser({ config }) {
                     <li key={name} className={`env env-${name}`}>
                         <a href={`#/${name}`}><strong>{env.label}</strong></a>
                         <code>{env.host}</code>
-                        {name === 'prod' && <span className="warn"> Production: read only, never press Next, only this tester's own pages are used.</span>}
+                        {name === 'prod' && <span className="warn"> Production: a developer account made for testing, never press Next, only this tester's own pages are used.</span>}
                     </li>
                 ))}
             </ul>
