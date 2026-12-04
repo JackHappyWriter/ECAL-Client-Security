@@ -1,6 +1,6 @@
 {
   "local": { "label": "Local widget", "host": "https://localhost:2090", "widgetId": "none", "apiKey": "none" },
   "test": { "label": "Test environment", "host": "https://testing-sync.ecal.com", "widgetId": "68d24c759af7780008d2dcc6", "apiKey": "6LUqnfjwpoXaQrZfewQS5sOwVDOQ6gJn3NS7Zv1U693a1e3580" },
-  "stage": { "label": "Stage", "host": "https://staging-sync.ecal.com", "widgetId": "none", "apiKey": "none" },
+  "stage": { "label": "Stage", "host": "https://staging-sync.ecal.com", "widgetId": "6a0e9eafbf0b9d00025d4d75", "apiKey": "HOPTGTOFd8VvGniFyTmFWdToYlARFcbihJs5BCE620b90007ff" },
   "prod": { "label": "Production", "host": "https://sync.ecal.com", "widgetId": "none", "apiKey": "none" }
 }
