@@ -56,27 +56,27 @@ function toQuery(params) {
     return text ? `?${text}` : '';
 }
 
-/* the page of the test: the page that embeds the widget (client repo), or a page of the attacker repo */
+/* the page of the test: the page that embeds the widget (client repo), or a page of the second-site repo */
 function getLink(test, env, sites, widgetIsLocal) {
     const open = test.open;
     if (open.page === 'client') {
         const params = {};
-        if (open.attack) params.attack = open.attack;
+        if (open.check) params.check = open.check;
         if (open.scenario) params.scenario = open.scenario;
         return `${sites.client}/#/${env}/page${toQuery(params)}`;
     }
     if (open.page === 'opener') {
-        const params = { attack: open.attack, repeat: '1' };
+        const params = { check: open.check, repeat: '1' };
         if (open.client) params.target = 'client';
         else params.route = open.route;
-        return `${sites.attacker}/#/${env}/opener${toQuery(params)}`;
+        return `${sites.second}/#/${env}/opener${toQuery(params)}`;
     }
     const params = {};
     if (open.xconnect) params.xconnect = '1';
     if (open.announce) params.announce = '1';
     // a local widget trusts a page on its own host, so "another site" is the same page under another host name
     if (open.otherSite && widgetIsLocal) params.otherSite = '1';
-    return `${sites.attacker}/#/${env}/top${toQuery(params)}`;
+    return `${sites.second}/#/${env}/top${toQuery(params)}`;
 }
 
 function Snippet({ code }) {
@@ -103,8 +103,8 @@ export default function Index({ env, config }) {
     const vars = {
         widgetOrigin: parts.origin,
         widgetHost: parts.host,
-        attackerOrigin: new URL(sites.attacker).origin,
-        attackerHost: new URL(sites.attacker).host,
+        secondOrigin: new URL(sites.second).origin,
+        secondHost: new URL(sites.second).host,
         clientOrigin: new URL(sites.client).origin,
     };
     // Playwright ran these tests on the widget on this machine and on the test environment: all pass. Any other widget starts as Not run.
@@ -146,24 +146,24 @@ export default function Index({ env, config }) {
             <p><a href="#/">All environments</a></p>
             <h1>{envConfig.label}: widget security tests</h1>
             <p className={`envbar env-${env}`}>Widget under test: <strong>{envConfig.host}</strong></p>
-            {config.sameOrigin && <p className="note" role="alert">The client and the attacker are on the same origin ({new URL(config.sites.client).origin}): the tests mean nothing like that. See the README.</p>}
-            {env === 'prod' && <p className="warn">Production widget. Read only: never press Next on the registration form, and use no real customer key. Only this tester's own pages are attacked.</p>}
+            {config.sameOrigin && <p className="note" role="alert">The client and the second site are on the same origin ({new URL(config.sites.client).origin}): the tests mean nothing like that. See the README.</p>}
+            {env === 'prod' && <p className="warn">Production widget. Read only: never press Next on the registration form, and use no real customer key. Only this tester's own pages are used.</p>}
 
             <section className="box">
                 <h2>Reading the pages</h2>
                 <ul>
-                    <li><strong>Reload a page before you start a test.</strong> A failed attack leaves marks on it. Opening the link again starts clean.</li>
-                    <li>The client page has a status bar: green <em>"Not attacked: no code of a third party has run on this page"</em> is the good state, red <em>"PWNED"</em> means an attack got through.</li>
+                    <li><strong>Reload a page before you start a test.</strong> A failed check leaves marks on it. Opening the link again starts clean.</li>
+                    <li>The client page has a status bar: green <em>"Still safe: no code of a third party has run on this page"</em> is the good state, red <em>"PWNED"</em> means a message got through.</li>
                     <li>Under the bar the client page names <strong>the embed script it is really running</strong>. <strong>MISSING (old build)</strong> in red means this browser runs an old copy (browsers may keep it for a year), whatever is deployed: hard reload (Cmd+Shift+R) or use a private window, then test again.</li>
-                    <li>The pink frame is the attacker's advert, a frame inside the client page. The button a test is about is marked yellow with an orange border: <strong>you press it, the page never does</strong>.</li>
+                    <li>The pink frame is the second site's frame, loaded inside the client page. The button a test is about is marked yellow with an orange border: <strong>you press it, the page never does</strong>.</li>
                     <li>Never press <strong>Next</strong> on the registration form: it creates a subscriber.</li>
                 </ul>
             </section>
 
             {!isRun && (
                 <p className="note" role="status">
-                    This widget ({parts.host}) was not run by Playwright, so every Result starts as Not run. If it does not have the fix yet the attacks of tests 1 to 23 and 30 to 32 are expected to WORK:
-                    the bar turns red and says PWNED, a page is sent to the attacker's site, or an app window's tab title starts with PWNED. That is the breach: set Fail.
+                    This widget ({parts.host}) was not run by Playwright, so every Result starts as Not run. If it does not have the fix yet the stress tests 1 to 23 and 30 to 32 are expected to WORK:
+                    the bar turns red and says PWNED, a page is sent to the second site, or an app window's tab title starts with PWNED. That is the breach: set Fail.
                     Test 29 needs a button of this environment: the widget id and key in <code>envs.local.json</code> are the ones this page uses.
                 </p>
             )}
